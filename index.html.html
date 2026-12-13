@@ -1,0 +1,1613 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OPS Field Platform | Abbas Hadi — Cost Control & Project Controls</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            950: '#060A13',
+                            900: '#0B132B',
+                            850: '#0F1A38',
+                            800: '#162447',
+                            700: '#1F305E'
+                        },
+                        gold: {
+                            300: '#FDE047',
+                            400: '#FACC15',
+                            500: '#EAB308',
+                            600: '#CA8A04'
+                        }
+                    },
+                    fontFamily: {
+                        inter: ['Inter', 'sans-serif'],
+                        cairo: ['Cairo', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        body {
+            background-color: #060A13;
+            color: #F8FAFC;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        html[dir="rtl"] body {
+            font-family: 'Cairo', 'Inter', sans-serif;
+        }
+        .bg-engineering-grid {
+            background-image: 
+                linear-gradient(to right, rgba(234, 179, 8, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(234, 179, 8, 0.04) 1px, transparent 1px);
+            background-size: 38px 38px;
+        }
+        .glass-panel {
+            background: rgba(15, 26, 56, 0.85);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+        .gold-glow {
+            box-shadow: 0 0 32px rgba(234, 179, 8, 0.16);
+        }
+        .gold-text-gradient {
+            background: linear-gradient(135deg, #FDE047 0%, #EAB308 55%, #CA8A04 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .gold-btn {
+            background: linear-gradient(135deg, #FACC15 0%, #EAB308 50%, #CA8A04 100%);
+            color: #060A13;
+        }
+        .gold-btn:hover {
+            background: linear-gradient(135deg, #FDE047 0%, #FACC15 50%, #EAB308 100%);
+        }
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: #162447;
+            height: 8px;
+            border-radius: 999px;
+            outline: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #FACC15;
+            border: 3px solid #060A13;
+            cursor: pointer;
+            box-shadow: 0 0 12px rgba(234, 179, 8, 0.75);
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #060A13;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1F305E;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #EAB308;
+        }
+    </style>
+</head>
+<body class="bg-navy-950 bg-engineering-grid min-h-screen flex flex-col selection:bg-gold-500 selection:text-navy-950">
+
+    <!-- STICKY TOP NAVIGATION BAR -->
+    <header class="sticky top-0 z-50 bg-navy-950/95 backdrop-blur-md border-b border-gold-500/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
+            
+            <!-- Brand Emblem & Identity -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-12 h-12 flex-shrink-0 transition-transform duration-300 group-hover:scale-105">
+                    <svg viewBox="0 0 120 130" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full drop-shadow-[0_0_10px_rgba(234,179,8,0.45)]">
+                        <defs>
+                            <linearGradient id="opsGold" x1="0" y1="0" x2="120" y2="130" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#FDE047"/>
+                                <stop offset="50%" stop-color="#EAB308"/>
+                                <stop offset="100%" stop-color="#A16207"/>
+                            </linearGradient>
+                            <linearGradient id="opsShield" x1="60" y1="10" x2="60" y2="120" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#162447"/>
+                                <stop offset="100%" stop-color="#060A13"/>
+                            </linearGradient>
+                        </defs>
+                        <path d="M22 98C12 85 8 68 12 48M27 106C16 95 10 80 11 64M35 113C23 105 15 94 13 80" stroke="url(#opsGold)" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M98 98C108 85 112 68 108 48M93 106C104 95 110 80 109 64M85 113C97 105 105 94 107 80" stroke="url(#opsGold)" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M60 10L98 24V62C98 88 81 107 60 116C39 107 22 88 22 62V24L60 10Z" fill="url(#opsShield)" stroke="url(#opsGold)" stroke-width="4"/>
+                        <path d="M60 17L91 29V61C91 83 77 99 60 107C43 99 29 83 29 61V29L60 17Z" stroke="url(#opsGold)" stroke-width="1" stroke-opacity="0.4"/>
+                        <path d="M43 52C43 42.6 50.6 35 60 35C69.4 35 77 42.6 77 52" stroke="url(#opsGold)" stroke-width="5" stroke-linecap="round"/>
+                        <path d="M60 29V34M46 34L49 38M74 34L71 38M38 46L43 48M82 46L77 48" stroke="url(#opsGold)" stroke-width="3.5" stroke-linecap="round"/>
+                        <line x1="36" y1="56" x2="84" y2="56" stroke="url(#opsGold)" stroke-width="4" stroke-linecap="round"/>
+                        <rect x="52" y="51" width="16" height="10" rx="2" fill="url(#opsGold)"/>
+                        <line x1="60" y1="43" x2="60" y2="51" stroke="url(#opsGold)" stroke-width="3"/>
+                        <line x1="53" y1="43" x2="67" y2="43" stroke="url(#opsGold)" stroke-width="3" stroke-linecap="round"/>
+                        <text x="60" y="84" text-anchor="middle" fill="url(#opsGold)" font-family="Inter, sans-serif" font-weight="900" font-size="21" letter-spacing="1.5">OPS</text>
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="font-extrabold text-sm sm:text-lg tracking-wide text-gold-400">OPS FIELD PLATFORM</span>
+                        <span class="hidden md:inline-block text-slate-600">|</span>
+                        <span class="hidden md:inline-block font-bold text-sm text-white" id="nav-owner-name">Abbas Hadi</span>
+                    </div>
+                    <p class="text-[11px] sm:text-xs text-slate-400" id="nav-owner-role">Cost Control & Project Controls Engineer</p>
+                </div>
+            </a>
+
+            <!-- Navigation Links -->
+            <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-300">
+                <a href="#story" class="hover:text-gold-400 transition-colors" id="nav-link-story">Project Story</a>
+                <a href="#live-demo" class="hover:text-gold-400 transition-colors" id="nav-link-demo">Interactive Sandbox (11 Tabs)</a>
+                <a href="#architecture" class="hover:text-gold-400 transition-colors" id="nav-link-arch">11-Module Architecture</a>
+                <a href="#contact" class="hover:text-gold-400 transition-colors" id="nav-link-contact">Contact Me</a>
+            </nav>
+
+            <!-- Action Controls -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button onclick="toggleAppLang()" id="lang-btn" class="px-3.5 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 border border-gold-500/40 text-gold-400 text-xs sm:text-sm font-extrabold flex items-center gap-1.5 transition-all cursor-pointer shadow">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                    <span id="lang-btn-text">العربية</span>
+                </button>
+
+                <a href="#live-demo" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl gold-btn font-extrabold text-xs sm:text-sm shadow-lg transition-transform active:scale-95">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                    <span id="nav-live-btn">Live Sandbox</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-grow">
+
+        <!-- HERO & PROJECT STORY SECTION -->
+        <section id="story" class="relative pt-12 pb-16 lg:pt-20 lg:pb-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                    
+                    <!-- Left Column: Story & Value Proposition -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold-500/10 border border-gold-500/30 text-gold-400 text-xs sm:text-sm font-bold">
+                            <span class="w-2 h-2 rounded-full bg-gold-400 animate-pulse"></span>
+                            <span id="hero-badge">FIELD-PROVEN IN COST CONTROL • BASRA, IRAQ</span>
+                        </div>
+
+                        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black leading-tight text-white">
+                            <span id="hero-title-main">OPS — Integrated Field Operations</span>
+                            <span class="gold-text-gradient block mt-1" id="hero-title-sub">& Project Controls System</span>
+                        </h1>
+
+                        <p class="text-slate-300 text-base sm:text-lg leading-relaxed" id="hero-story-p">
+                            Working daily in <strong>Cost Control</strong> on <strong>Oil &amp; Gas</strong> projects, I noticed how collecting manpower, daily progress, Permit-to-Work (PTW), fleet, and material updates through <strong>WhatsApp groups</strong> makes auditing and management reporting slow and prone to delays. To solve this, I designed and developed <strong>OPS</strong> — an integrated, <strong>11-module</strong> digital platform connecting site execution with upper management in real time.
+                        </p>
+
+                        <!-- Key Metrics Strip -->
+                        <div class="grid grid-cols-3 gap-3 sm:gap-4 pt-2">
+                            <div class="glass-panel p-4 rounded-2xl border border-gold-500/25">
+                                <div class="text-2xl sm:text-3xl font-black text-gold-400">11</div>
+                                <div class="text-xs sm:text-sm text-slate-300 font-semibold mt-0.5" id="stat-1">Connected Modules</div>
+                            </div>
+                            <div class="glass-panel p-4 rounded-2xl border border-gold-500/25">
+                                <div class="text-2xl sm:text-3xl font-black text-gold-400">122+</div>
+                                <div class="text-xs sm:text-sm text-slate-300 font-semibold mt-0.5" id="stat-2">Standard Activities</div>
+                            </div>
+                            <div class="glass-panel p-4 rounded-2xl border border-gold-500/25">
+                                <div class="text-2xl sm:text-3xl font-black text-emerald-400">100%</div>
+                                <div class="text-xs sm:text-sm text-slate-300 font-semibold mt-0.5" id="stat-3">Zero Paperwork</div>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="flex flex-wrap items-center gap-4 pt-3">
+                            <a href="#live-demo" class="px-6 py-3.5 rounded-2xl gold-btn font-extrabold text-sm sm:text-base shadow-xl gold-glow flex items-center gap-2 transition-transform hover:-translate-y-0.5">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+                                <span id="cta-demo">Test All 11 Modules Live</span>
+                            </a>
+                            <a href="#contact" class="px-6 py-3.5 rounded-2xl bg-navy-800 hover:bg-navy-700 border border-gold-500/40 text-white font-bold text-sm sm:text-base flex items-center gap-2 transition-all hover:-translate-y-0.5">
+                                <svg class="w-4 h-4 text-gold-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+                                <span id="cta-contact">Request Live Demo / Inquiry</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Developer Profile Card -->
+                    <div class="lg:col-span-5">
+                        <div class="glass-panel rounded-3xl p-6 sm:p-8 border border-gold-500/30 gold-glow relative overflow-hidden">
+                            <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-gold-600 via-gold-400 to-gold-600"></div>
+                            
+                            <div class="flex items-center gap-4 mb-6">
+                                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-gold-400 to-gold-600 p-0.5 flex-shrink-0">
+                                    <div class="w-full h-full bg-navy-900 rounded-2xl flex items-center justify-center text-gold-400 font-black text-2xl">
+                                        AH
+                                    </div>
+                                </div>
+                                <div>
+                                    <span class="text-xs font-bold uppercase tracking-wider text-gold-400" id="dev-badge">SYSTEM ARCHITECT & DEVELOPER</span>
+                                    <h2 class="text-xl sm:text-2xl font-black text-white" id="dev-name">Abbas Hadi</h2>
+                                    <p class="text-xs sm:text-sm text-slate-400" id="dev-role">Cost Control & Project Controls Engineer</p>
+                                </div>
+                            </div>
+
+                            <div class="space-y-3.5 text-sm text-slate-300 border-t border-slate-800 pt-5">
+                                <div class="flex items-start gap-3">
+                                    <svg class="w-5 h-5 text-gold-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                                    <span id="dev-point-1">Basra, Iraq (Oil & Gas Construction Projects)</span>
+                                </div>
+                                <div class="flex items-start gap-3">
+                                    <svg class="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                                    <span id="dev-point-2">Automated Cost Control reporting & daily manpower vs. output alignment.</span>
+                                </div>
+                                <div class="flex items-start gap-3">
+                                    <svg class="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                                    <span id="dev-point-3">Unified dashboard for PTW, Stores Reorder Point (ROP), and Heavy Fleet.</span>
+                                </div>
+                                <div class="flex items-start gap-3">
+                                    <svg class="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                                    <span id="dev-point-4">Available for Enterprise Deployment & Full Site Customization.</span>
+                                </div>
+                            </div>
+
+                            <div class="mt-6 pt-5 border-t border-slate-800 flex items-center gap-3">
+                                <a href="https://wa.me/9647847702553?text=Hello%20Eng.%20Abbas%2C%20I%20would%20like%20to%20inquire%20about%20the%20OPS%20System." target="_blank" class="flex-1 py-2.5 px-4 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-300 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                                    <span id="dev-wa-btn">WhatsApp</span>
+                                </a>
+                                <a href="#contact" class="flex-1 py-2.5 px-4 rounded-xl bg-gold-500/15 hover:bg-gold-500/25 border border-gold-500/40 text-gold-300 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                                    <span id="dev-msg-btn">Direct Message</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- INTERACTIVE 11-MODULE OPS LIVE SANDBOX -->
+        <section id="live-demo" class="py-16 bg-navy-900/60 border-y border-gold-500/20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <!-- Section Title -->
+                <div class="text-center max-w-3xl mx-auto mb-10">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-gold-500/10 border border-gold-500/30 text-gold-400 text-xs font-bold tracking-wider uppercase mb-3" id="sandbox-badge">
+                        INTERACTIVE LIVE SANDBOX • OIL & GAS TEST DATA
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black text-white" id="sandbox-title">
+                        Explore the 11-Module OPS System Live
+                    </h2>
+                    <p class="text-slate-400 text-sm sm:text-base mt-2" id="sandbox-subtitle">
+                        Click through all 11 tabs below to inspect realistic Basra Oil & Gas field data, issue test PTW permits, adjust daily discipline progress in Tab 4, trigger ROP stock alerts in Tab 6, or export CSV/Excel reports in Tab 11.
+                    </p>
+                </div>
+
+                <!-- Dashboard Window Frame -->
+                <div class="rounded-3xl bg-navy-900 border border-gold-500/30 shadow-2xl gold-glow overflow-hidden">
+                    
+                    <!-- Top App Bar -->
+                    <div class="bg-navy-950 px-4 sm:px-6 py-3.5 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <div class="flex items-center gap-1.5">
+                                <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                                <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                                <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                            </div>
+                            <div class="h-4 w-px bg-slate-800"></div>
+                            <div class="flex items-center gap-2">
+                                <span class="px-2.5 py-0.5 rounded bg-gold-500/20 text-gold-400 font-extrabold text-xs tracking-wider" id="app-bar-tag">OPS LIVE</span>
+                                <span class="text-xs sm:text-sm font-bold text-slate-200 hidden md:inline" id="app-bar-title">Integrated Field Operations & Project Controls System</span>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-2.5 text-xs">
+                            <span class="px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-semibold flex items-center gap-1.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+                                <span id="app-bar-sync">Cloud Sync Active</span>
+                            </span>
+                            <span class="px-2.5 py-1 rounded-lg bg-navy-800 border border-slate-700 text-gold-300 font-bold" id="app-bar-eng">
+                                Engineer: Abbas Hadi
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- 11 Module Tabs Navigation Grid -->
+                    <div class="bg-navy-900/95 p-3 sm:p-4 border-b border-slate-800">
+                        <div id="ops-tabs-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2">
+                            <!-- 11 Tabs injected via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Top Live KPI Strip -->
+                    <div class="p-4 sm:p-6 bg-navy-900/50 border-b border-slate-800">
+                        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
+                            <!-- KPI 1: Active Permits -->
+                            <div class="p-3.5 rounded-2xl bg-navy-950 border border-slate-800 flex items-center justify-between">
+                                <div>
+                                    <div class="text-[11px] text-slate-400 font-semibold uppercase tracking-wide" id="kpi-1-label">Active Permits (PTW)</div>
+                                    <div id="kpi-permits-count" class="text-xl sm:text-2xl font-black text-white mt-0.5">13</div>
+                                    <div class="text-[10px] text-emerald-400 mt-0.5" id="kpi-1-sub">100% Safety Cleared</div>
+                                </div>
+                                <div class="w-10 h-10 rounded-xl bg-gold-500/10 text-gold-400 flex items-center justify-center flex-shrink-0">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="m9 15 2 2 4-4"/></svg>
+                                </div>
+                            </div>
+
+                            <!-- KPI 2: Planned Manpower -->
+                            <div class="p-3.5 rounded-2xl bg-navy-950 border border-slate-800 flex items-center justify-between">
+                                <div>
+                                    <div class="text-[11px] text-slate-400 font-semibold uppercase tracking-wide" id="kpi-2-label">Current Manpower</div>
+                                    <div class="text-xl sm:text-2xl font-black text-white mt-0.5">1,155</div>
+                                    <div class="text-[10px] text-sky-400 mt-0.5" id="kpi-2-sub">9 Engineering Disciplines</div>
+                                </div>
+                                <div class="w-10 h-10 rounded-xl bg-sky-500/10 text-sky-400 flex items-center justify-center flex-shrink-0">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                                </div>
+                            </div>
+
+                            <!-- KPI 3: Stores Requisitions -->
+                            <div class="p-3.5 rounded-2xl bg-navy-950 border border-slate-800 flex items-center justify-between">
+                                <div>
+                                    <div class="text-[11px] text-slate-400 font-semibold uppercase tracking-wide" id="kpi-3-label">Store Requisitions</div>
+                                    <div id="kpi-stores-count" class="text-xl sm:text-2xl font-black text-white mt-0.5">331</div>
+                                    <div class="text-[10px] text-amber-400 mt-0.5" id="kpi-3-sub">ROP Auto-Tracking</div>
+                                </div>
+                                <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center flex-shrink-0">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+                                </div>
+                            </div>
+
+                            <!-- KPI 4: Fleet Equipment -->
+                            <div class="p-3.5 rounded-2xl bg-navy-950 border border-slate-800 flex items-center justify-between">
+                                <div>
+                                    <div class="text-[11px] text-slate-400 font-semibold uppercase tracking-wide" id="kpi-4-label">Logistics Fleet</div>
+                                    <div class="text-xl sm:text-2xl font-black text-white mt-0.5" id="kpi-4-val">12 Types</div>
+                                    <div class="text-[10px] text-purple-400 mt-0.5" id="kpi-4-sub">48 Heavy Units Active</div>
+                                </div>
+                                <div class="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center flex-shrink-0">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                                </div>
+                            </div>
+
+                            <!-- KPI 5: Execution Progress (Live Sync) -->
+                            <div class="col-span-2 sm:col-span-1 p-3.5 rounded-2xl bg-navy-950 border border-gold-500/40 flex flex-col justify-between">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-[11px] text-gold-400 font-bold uppercase tracking-wide" id="kpi-5-label">Execution Progress</span>
+                                    <span id="kpi-progress-val" class="text-lg sm:text-xl font-black text-gold-400">84.2%</span>
+                                </div>
+                                <div class="w-full bg-navy-800 h-2.5 rounded-full overflow-hidden mt-2">
+                                    <div id="kpi-progress-bar" class="bg-gradient-to-r from-gold-600 to-gold-400 h-full rounded-full transition-all duration-300" style="width: 84.2%;"></div>
+                                </div>
+                                <div class="text-[10px] text-slate-400 mt-1.5" id="kpi-5-sub">Live sync from Tab 4</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Module Content Workspace -->
+                    <div class="p-5 sm:p-8 bg-navy-900">
+                        <div id="module-workspace">
+                            <!-- Active Module View Rendered Dynamically -->
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 11-MODULE INTEGRATED ARCHITECTURE GRID -->
+        <section id="architecture" class="py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-gold-500/10 border border-gold-500/30 text-gold-400 text-xs font-bold uppercase tracking-wider mb-3" id="arch-badge">
+                        SYSTEM ARCHITECTURE
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-white" id="arch-title">
+                        OPS Integrated Architecture (11 Connected Modules)
+                    </h2>
+                    <p class="text-slate-400 text-sm sm:text-base mt-2" id="arch-subtitle">
+                        Each module eliminates a specific field bottleneck and feeds verified, real-time data directly into Cost Control and Executive Management dashboards.
+                    </p>
+                </div>
+
+                <div id="architecture-cards-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+                    <!-- 11 Cards Rendered via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- DIRECT CONTACT & WEB3FORMS INQUIRY SECTION -->
+        <section id="contact" class="py-16 bg-navy-900/70 border-t border-gold-500/20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-gold-500/10 border border-gold-500/30 text-gold-400 text-xs font-bold uppercase tracking-wider mb-3" id="contact-badge">
+                        DIRECT INQUIRIES & LIVE DEMO
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black text-white" id="contact-title">
+                        Get in Touch for a Live Demo or Enterprise Deployment
+                    </h2>
+                    <p class="text-slate-400 text-sm sm:text-base mt-2" id="contact-subtitle">
+                        Submit your message directly below to reach my inbox immediately, or connect in one click via WhatsApp.
+                    </p>
+                </div>
+
+                <div class="grid lg:grid-cols-12 gap-8 items-start">
+                    
+                    <!-- Left Column: Direct Contact Cards & Confirmation Log -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <div class="glass-panel rounded-3xl p-6 border border-slate-800">
+                            <h3 class="text-base font-extrabold text-white mb-4 flex items-center gap-2">
+                                <svg class="w-5 h-5 text-gold-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                                <span id="contact-channels-title">Direct Contact Channels</span>
+                            </h3>
+                            
+                            <div class="space-y-3 text-sm">
+                                <!-- WhatsApp -->
+                                <a href="https://wa.me/9647847702553?text=Hello%20Eng.%20Abbas%2C%20I%20am%20reaching%20out%20regarding%20the%20OPS%20Platform." target="_blank" class="flex items-center justify-between p-3.5 rounded-2xl bg-navy-950 hover:bg-navy-800 border border-slate-800 hover:border-emerald-500/40 transition-all group">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center flex-shrink-0">
+                                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                                        </div>
+                                        <div>
+                                            <div class="font-bold text-white" id="ch-wa-title">WhatsApp / Phone</div>
+                                            <div class="text-xs text-slate-400 mt-0.5" dir="ltr">+964 784 770 2553 (0784 770 2553)</div>
+                                        </div>
+                                    </div>
+                                    <svg class="w-4 h-4 text-slate-500 group-hover:text-emerald-400 transition-colors" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                                </a>
+
+                                <!-- Email -->
+                                <a href="mailto:abbashadimhadi110@gmail.com" class="flex items-center justify-between p-3.5 rounded-2xl bg-navy-950 hover:bg-navy-800 border border-slate-800 hover:border-gold-500/40 transition-all group">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-xl bg-gold-500/15 text-gold-400 flex items-center justify-center flex-shrink-0">
+                                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                                        </div>
+                                        <div>
+                                            <div class="font-bold text-white" id="ch-em-title">Email Address</div>
+                                            <div class="text-xs text-slate-400 mt-0.5" dir="ltr">abbashadimhadi110@gmail.com</div>
+                                        </div>
+                                    </div>
+                                    <svg class="w-4 h-4 text-slate-500 group-hover:text-gold-400 transition-colors" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                                </a>
+
+                                <!-- Location -->
+                                <div class="flex items-center justify-between p-3.5 rounded-2xl bg-navy-950 border border-slate-800">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center flex-shrink-0">
+                                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                                        </div>
+                                        <div>
+                                            <div class="font-bold text-white" id="ch-loc-title">Base Location</div>
+                                            <div class="text-xs text-slate-400 mt-0.5" id="ch-loc-val">Basra, Iraq (Oil & Gas Projects)</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sent Confirmation Log -->
+                        <div class="glass-panel rounded-3xl p-6 border border-slate-800">
+                            <div class="flex items-center justify-between mb-3">
+                                <h3 class="text-sm font-extrabold text-gold-400 flex items-center gap-2">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>
+                                    <span id="log-title">Sent Messages Log (Instant Confirmation)</span>
+                                </h3>
+                                <span id="sent-badge" class="px-2.5 py-0.5 rounded-full bg-navy-800 text-gold-400 font-bold text-xs">0</span>
+                            </div>
+                            <div id="sent-history-box" class="space-y-2.5 max-h-48 overflow-y-auto text-xs">
+                                <p class="text-slate-500 italic text-center py-4" id="log-empty-text">No messages submitted yet. Use the form to send a direct inquiry.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Interactive Web3Forms Message Form -->
+                    <div class="lg:col-span-7">
+                        <div class="glass-panel rounded-3xl p-6 sm:p-8 border border-gold-500/30 shadow-xl">
+                            
+                            <!-- Status Alert Banner -->
+                            <div id="status-banner" class="hidden mb-6 p-4 rounded-2xl border text-sm font-bold flex items-start gap-3">
+                                <svg class="w-5 h-5 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                                <div id="status-banner-msg"></div>
+                            </div>
+
+                            <form id="contact-form" onsubmit="submitWeb3Form(event)" class="space-y-4">
+                                <div class="grid sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-300 mb-1.5" id="lbl-name">Full Name *</label>
+                                        <input type="text" id="inp-name" name="name" required placeholder="e.g. Eng. Ahmed Ali" class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-slate-700 focus:border-gold-400 focus:outline-none text-white text-sm transition-colors">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-300 mb-1.5" id="lbl-company">Company / Project</label>
+                                        <input type="text" id="inp-company" name="company" placeholder="Company or Project Name" class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-slate-700 focus:border-gold-400 focus:outline-none text-white text-sm transition-colors">
+                                    </div>
+                                </div>
+
+                                <div class="grid sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-300 mb-1.5" id="lbl-contact">Email or Phone Number *</label>
+                                        <input type="text" id="inp-contact" name="contact_info" required placeholder="name@company.com or +964..." class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-slate-700 focus:border-gold-400 focus:outline-none text-white text-sm transition-colors">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-300 mb-1.5" id="lbl-subject">Inquiry Subject</label>
+                                        <select id="inp-subject" name="subject" class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-slate-700 focus:border-gold-400 focus:outline-none text-white text-sm transition-colors">
+                                            <option value="Request OPS Live Demo" id="opt-1">Request OPS Live Demo</option>
+                                            <option value="Enterprise Purchase & Customization" id="opt-2">Enterprise Purchase & Customization</option>
+                                            <option value="Cost Control Automation Consultation" id="opt-3">Cost Control Automation Consultation</option>
+                                            <option value="General Inquiry / Networking" id="opt-4">General Inquiry / Networking</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-300 mb-1.5" id="lbl-message">Message Details *</label>
+                                    <textarea id="inp-message" name="message" rows="4" required placeholder="Write your inquiry or project requirements here..." class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-slate-700 focus:border-gold-400 focus:outline-none text-white text-sm transition-colors resize-none"></textarea>
+                                </div>
+
+                                <div class="pt-2 flex flex-col sm:flex-row items-center gap-3">
+                                    <button type="submit" id="btn-submit-email" class="w-full sm:flex-1 py-3.5 px-6 rounded-xl gold-btn font-extrabold text-sm shadow-lg flex items-center justify-center gap-2 transition-all cursor-pointer">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+                                        <span id="btn-email-text">Send Message Directly</span>
+                                    </button>
+
+                                    <button type="button" onclick="sendWhatsAppForm()" class="w-full sm:w-auto py-3.5 px-6 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm shadow-lg flex items-center justify-center gap-2 transition-all cursor-pointer">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                                        <span id="btn-wa-text">Send via WhatsApp</span>
+                                    </button>
+                                </div>
+                            </form>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-navy-950 border-t border-gold-500/20 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-400">
+            <div class="flex items-center gap-2">
+                <span class="font-extrabold text-gold-400">OPS FIELD PLATFORM</span>
+                <span>•</span>
+                <span id="footer-dev">Developed by Abbas Hadi — Basra, Iraq</span>
+            </div>
+            <div class="text-xs text-slate-500" id="footer-copy">
+                © 2026 Abbas Hadi • Integrated Field Operations & Project Controls System
+            </div>
+        </div>
+    </footer>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-navy-900 border border-gold-400 text-white px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3 text-xs sm:text-sm font-bold">
+        <svg class="w-5 h-5 text-gold-400 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        <span id="toast-text"></span>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. CONFIGURATION & REAL OWNER DETAILS
+        // ==========================================
+        const WEB3FORMS_KEY = '0cb64bb8-8805-4b5f-9769-061e052e7660';
+        const OWNER_WHATSAPP = '9647847702553';
+        const OWNER_EMAIL = 'abbashadimhadi110@gmail.com';
+
+        let currentLang = 'en'; // 'en' or 'ar'
+        let activeTabId = 1;
+        let activePermitsCount = 13;
+        let storesReqCount = 331;
+
+        // Discipline progress state for Tab 4 interactive sliders
+        let disciplineProgress = {
+            piping: 85.4,
+            civil: 87.5,
+            ei: 81.2,
+            precomm: 78.0
+        };
+
+        function computeOverallProgress() {
+            const weighted =
+                disciplineProgress.piping * 0.40 +
+                disciplineProgress.civil * 0.25 +
+                disciplineProgress.ei * 0.20 +
+                disciplineProgress.precomm * 0.15;
+            return Math.round(weighted * 10) / 10;
+        }
+
+        // ==========================================
+        // 2. BILINGUAL UI DICTIONARY
+        // ==========================================
+        const uiTranslations = {
+            en: {
+                langBtn: 'العربية',
+                ownerName: 'Abbas Hadi',
+                ownerRole: 'Cost Control & Project Controls Engineer',
+                navStory: 'Project Story',
+                navDemo: 'Interactive Sandbox (11 Tabs)',
+                navArch: '11-Module Architecture',
+                navContact: 'Contact Me',
+                navLiveBtn: 'Live Sandbox',
+                heroBadge: 'FIELD-PROVEN IN COST CONTROL • BASRA, IRAQ',
+                heroTitleMain: 'OPS — Integrated Field Operations',
+                heroTitleSub: '& Project Controls System',
+                heroStory: 'Working daily in <strong>Cost Control</strong> on <strong>Oil &amp; Gas</strong> projects, I noticed how collecting manpower, daily progress, Permit-to-Work (PTW), fleet, and material updates through <strong>WhatsApp groups</strong> makes auditing and management reporting slow and prone to delays. To solve this, I designed and developed <strong>OPS</strong> — an integrated, <strong>11-module</strong> digital platform connecting site execution with upper management in real time.',
+                stat1: 'Connected Modules',
+                stat2: 'Standard Activities',
+                stat3: 'Zero Paperwork',
+                ctaDemo: 'Test All 11 Modules Live',
+                ctaContact: 'Request Live Demo / Inquiry',
+                devBadge: 'SYSTEM ARCHITECT & DEVELOPER',
+                devName: 'Abbas Hadi',
+                devRole: 'Cost Control & Project Controls Engineer',
+                devPoint1: 'Basra, Iraq (Oil & Gas Construction Projects)',
+                devPoint2: 'Automated Cost Control reporting & daily manpower vs. output alignment.',
+                devPoint3: 'Unified dashboard for PTW, Stores Reorder Point (ROP), and Heavy Fleet.',
+                devPoint4: 'Available for Enterprise Deployment & Full Site Customization.',
+                devWaBtn: 'WhatsApp',
+                devMsgBtn: 'Direct Message',
+                sandboxBadge: 'INTERACTIVE LIVE SANDBOX • OIL & GAS TEST DATA',
+                sandboxTitle: 'Explore the 11-Module OPS System Live',
+                sandboxSubtitle: 'Click through all 11 tabs below to inspect realistic Basra Oil & Gas field data, issue test PTW permits, adjust daily discipline progress in Tab 4, trigger ROP stock alerts in Tab 6, or export CSV/Excel reports in Tab 11.',
+                appBarTag: 'OPS LIVE',
+                appBarTitle: 'Integrated Field Operations & Project Controls System',
+                appBarSync: 'Cloud Sync Active',
+                appBarEng: 'Engineer: Abbas Hadi',
+                kpi1Label: 'Active Permits (PTW)',
+                kpi1Sub: '100% Safety Cleared',
+                kpi2Label: 'Current Manpower',
+                kpi2Sub: '9 Engineering Disciplines',
+                kpi3Label: 'Store Requisitions',
+                kpi3Sub: 'ROP Auto-Tracking',
+                kpi4Label: 'Logistics Fleet',
+                kpi4Val: '12 Types',
+                kpi4Sub: '48 Heavy Units Active',
+                kpi5Label: 'Execution Progress',
+                kpi5Sub: 'Live sync from Tab 4',
+                archBadge: 'SYSTEM ARCHITECTURE',
+                archTitle: 'OPS Integrated Architecture (11 Connected Modules)',
+                archSubtitle: 'Each module eliminates a specific field bottleneck and feeds verified, real-time data directly into Cost Control and Executive Management dashboards.',
+                clickToTest: 'Click to test →',
+                moduleTag: 'Module',
+                contactBadge: 'DIRECT INQUIRIES & LIVE DEMO',
+                contactTitle: 'Get in Touch for a Live Demo or Enterprise Deployment',
+                contactSubtitle: 'Submit your message directly below to reach my inbox immediately, or connect in one click via WhatsApp.',
+                contactChannelsTitle: 'Direct Contact Channels',
+                chWaTitle: 'WhatsApp / Phone',
+                chEmTitle: 'Email Address',
+                chLocTitle: 'Base Location',
+                chLocVal: 'Basra, Iraq (Oil & Gas Projects)',
+                logTitle: 'Sent Messages Log (Instant Confirmation)',
+                logEmpty: 'No messages submitted yet. Use the form to send a direct inquiry.',
+                lblName: 'Full Name *',
+                phName: 'e.g. Eng. Ahmed Ali',
+                lblCompany: 'Company / Project',
+                phCompany: 'Company or Project Name',
+                lblContact: 'Email or Phone Number *',
+                phContact: 'name@company.com or +964...',
+                lblSubject: 'Inquiry Subject',
+                opt1: 'Request OPS Live Demo',
+                opt2: 'Enterprise Purchase & Customization',
+                opt3: 'Cost Control Automation Consultation',
+                opt4: 'General Inquiry / Networking',
+                lblMessage: 'Message Details *',
+                phMessage: 'Write your inquiry or project requirements here...',
+                btnEmailText: 'Send Message Directly',
+                btnWaText: 'Send via WhatsApp',
+                footerDev: 'Developed by Abbas Hadi — Basra, Iraq',
+                footerCopy: '© 2026 Abbas Hadi • Integrated Field Operations & Project Controls System'
+            },
+            ar: {
+                langBtn: 'English',
+                ownerName: 'عباس هادي',
+                ownerRole: 'مهندس تحكم بالتكاليف وضبط المشاريع (Cost Control)',
+                navStory: 'قصة المشروع',
+                navDemo: 'التجربة الحية (11 وحدة)',
+                navArch: 'الهيكلية المتكاملة (11 وحدة)',
+                navContact: 'تواصل معي',
+                navLiveBtn: 'التجربة الحية',
+                heroBadge: 'من واقع العمل الميداني في Cost Control • البصرة، العراق',
+                heroTitleMain: 'من رسائل WhatsApp المتفرقة إلى',
+                heroTitleSub: 'واجهة رقمية تفاعلية متكاملة في Cost Control!',
+                heroStory: 'من واقع عملي اليومي في قسم <strong>التحكم بالتكاليف (Cost Control)</strong> في مشاريع <strong>النفط والغاز</strong>، لاحظت أن جمع بيانات الكوادر، نسب الإنجاز اليومية، تصاريح العمل (PTW)، وحركة المعدات والمخازن عبر مجموعات <strong>WhatsApp</strong> يجعل عملية التدقيق وإعداد التقارير صعبة وعرضة للتأخير. ومن هنا قمت بتصميم وبناء منصة <strong>OPS</strong> — منظومة رقمية متكاملة من <strong>11 وحدة عمل</strong> تربط الميدان بالإدارة لحظة بلحظة.',
+                stat1: 'وحدة عمل مترابطة',
+                stat2: 'نشاط ميداني قياسي',
+                stat3: 'بدون عمل ورقي',
+                ctaDemo: 'جرّب الوحدات الـ 11 مباشرة',
+                ctaContact: 'طلب عرض حي / تواصل',
+                devBadge: 'مصمم ومطور المنظومة',
+                devName: 'عباس هادي | Abbas Hadi',
+                devRole: 'مهندس تحكم بالتكاليف وضبط المشاريع (Cost Control)',
+                devPoint1: 'البصرة، العراق (مشاريع إنشاءات النفط والغاز)',
+                devPoint2: 'أتمتة تقارير التحكم بالتكاليف ومطابقة الكوادر اليومية مع الإنتاجية الفعلية.',
+                devPoint3: 'لوحة موحدة لتصاريح العمل (PTW)، نقطة إعادة الطلب للمخازن (ROP)، والآليات.',
+                devPoint4: 'متاح للشركات والمشاريع للتطبيق والتخصيص الكامل حسب متطلبات الموقع.',
+                devWaBtn: 'واتساب مباشر',
+                devMsgBtn: 'إرسال رسالة',
+                sandboxBadge: 'محاكاة حية تفاعلية • بيانات مشاريع النفط والغاز',
+                sandboxTitle: 'استكشف وحدات نظام OPS الـ 11 مباشرة',
+                sandboxSubtitle: 'تنقّل بين التابات الـ 11 أدناه لاستعراض بيانات المشاريع الميدانية، إصدار تصريح عمل تجريبي، تعديل نسب إنجاز التخصصات في التاب 4، تفعيل تنبيهات المخازن ROP في التاب 6، أو تصدير تقارير Excel في التاب 11.',
+                appBarTag: 'OPS LIVE',
+                appBarTitle: 'منظومة العمليات الميدانية المتكاملة والتحكم بالتكاليف',
+                appBarSync: 'المزامنة السحابية نشطة',
+                appBarEng: 'المهندس: عباس هادي',
+                kpi1Label: 'تصاريح العمل النشطة (PTW)',
+                kpi1Sub: 'مكتملة فحوصات السلامة 100%',
+                kpi2Label: 'الكوادر الميدانية الحالية',
+                kpi2Sub: '9 تخصصات هندسية',
+                kpi3Label: 'طلبات المواد المخزنية',
+                kpi3Sub: 'تتبع تلقائي لنقطة إعادة الطلب ROP',
+                kpi4Label: 'أسطول المعدات الثقيلة',
+                kpi4Val: '12 نوعاً',
+                kpi4Sub: '48 آلية ثقيلة نشطة',
+                kpi5Label: 'نسبة الإنجاز الكلية',
+                kpi5Sub: 'مزامنة فورية من التاب 4',
+                archBadge: 'الهيكلية الهندسية للنظام',
+                archTitle: 'الهيكلية المتكاملة لنظام OPS (11 وحدة مترابطة)',
+                archSubtitle: 'كل وحدة مصممة لحل تحدٍ ميداني حقيقي وربط بيانات التنفيذ مباشرة مع قسم التحكم بالتكاليف والإدارة العليا.',
+                clickToTest: 'اضغط للتجربة ←',
+                moduleTag: 'وحدة',
+                contactBadge: 'التواصل المباشر وطلب العرض الحي',
+                contactTitle: 'تواصل معي لطلب عرض حي أو تطبيق النظام في مشروعك',
+                contactSubtitle: 'أرسل رسالتك مباشرة عبر النموذج أدناه لتصل إلى بريدي الإلكتروني فوراً، أو تواصل بضغطة زر عبر WhatsApp.',
+                contactChannelsTitle: 'قنوات التواصل المباشرة',
+                chWaTitle: 'واتساب / الهاتف المباشر',
+                chEmTitle: 'البريد الإلكتروني',
+                chLocTitle: 'موقع العمل',
+                chLocVal: 'البصرة، العراق (مشاريع النفط والغاز)',
+                logTitle: 'سجل الرسائل المرسلة (تأكيد فوري)',
+                logEmpty: 'لم يتم إرسال رسائل بعد. استخدم النموذج لإرسال استفسارك مباشرة.',
+                lblName: 'الاسم الكامل *',
+                phName: 'مثال: م. أحمد علي',
+                lblCompany: 'الشركة / المشروع',
+                phCompany: 'اسم الشركة أو المشروع',
+                lblContact: 'البريد الإلكتروني أو رقم الهاتف *',
+                phContact: 'name@company.com أو +964...',
+                lblSubject: 'موضوع الرسالة',
+                opt1: 'طلب عرض حي لنظام OPS (Live Demo)',
+                opt2: 'شراء وتخصيص النظام للمشاريع والشركات',
+                opt3: 'استشارة في أتمتة التحكم بالتكاليف (Cost Control)',
+                opt4: 'استفسار عام / تواصل مهني',
+                lblMessage: 'تفاصيل الرسالة *',
+                phMessage: 'اكتب تفاصيل استفسارك أو متطلبات مشروعك هنا...',
+                btnEmailText: 'إرسال الرسالة مباشرة',
+                btnWaText: 'إرسال عبر WhatsApp',
+                footerDev: 'تطوير المهندس عباس هادي — البصرة، العراق',
+                footerCopy: '© 2026 عباس هادي • منظومة العمليات الميدانية المتكاملة والتحكم بالتكاليف'
+            }
+        };
+
+        // ==========================================
+        // 3. ALL 11 MODULES BILINGUAL DATA
+        // ==========================================
+        const modulesData = [
+            {
+                id: 1,
+                title: { en: '1. PTW Coordinator', ar: '1. منسق تصاريح العمل (PTW)' },
+                shortDesc: {
+                    en: 'Streamlined permit issuance, gas testing verification, and safety clearance tracking across site zones.',
+                    ar: 'إدارة وتنسيق إصدار تصاريح العمل اليومية، فحوصات الغاز، ومتابعة موافقات السلامة للمواقع.'
+                },
+                headers: {
+                    en: ['Permit ID', 'Work Activity', 'Site Area', 'Safety Officer', 'Status'],
+                    ar: ['رقم التصريح', 'النشاط الهندسي', 'المنطقة بالموقع', 'مسؤول السلامة', 'الحالة']
+                },
+                rows: {
+                    en: [
+                        ['OPS-101', 'Piping Fabrication & Hydrotest - Manifold A', 'Basra North Field - Zone 1', 'Eng. Zaid Kareem', 'VERIFIED'],
+                        ['OPS-102', 'Civil Foundation & Structural Steel Erection', 'Central Processing Area', 'Eng. Mustafa Ali', 'ACTIVE'],
+                        ['OPS-103', 'MV Cable Tray & Junction Box Termination', 'Substation B', 'Eng. Hassan Jaber', 'ON SCHEDULE'],
+                        ['OPS-104', 'Hot Work Tie-in Welding - Crude Tank 04', 'Tank Farm North', 'Eng. Zaid Kareem', 'PENDING GAS TEST']
+                    ],
+                    ar: [
+                        ['OPS-101', 'تصنيع وفحص الأنابيب الهيدروستاتيكي - مجمع A', 'حقل شمال البصرة - قطاع 1', 'م. زيد كريم', 'VERIFIED'],
+                        ['OPS-102', 'صب القواعد الخرسانية ونصب الهياكل الحديدية', 'منطقة المعالجة المركزية', 'م. مصطفى علي', 'ACTIVE'],
+                        ['OPS-103', 'تمديد حوامل الكابلات والربط الكهربائي', 'محطة الكهرباء الثانوية B', 'م. حسن جابر', 'ON SCHEDULE'],
+                        ['OPS-104', 'لحام ربط خطوط النفط الخام - خزان 04', 'حظيرة الخزانات الشمالية', 'م. زيد كريم', 'PENDING GAS TEST']
+                    ]
+                }
+            },
+            {
+                id: 2,
+                title: { en: '2. Ready Permits', ar: '2. التصاريح الجاهزة للتنفيذ' },
+                shortDesc: {
+                    en: 'Instant visibility on approved permits cleared for immediate field execution without crew idle time.',
+                    ar: 'عرض فوري للتصاريح المعتمدة والجاهزة للتنفيذ المباشر في الموقع دون أي توقف للكوادر.'
+                },
+                headers: {
+                    en: ['Permit Ref', 'Discipline', 'Assigned Crew', 'Valid Window', 'Execution Status'],
+                    ar: ['مرجع التصريح', 'التخصص الهندسي', 'الفرقة المنفذة', 'فترة الصلاحية', 'حالة التنفيذ']
+                },
+                rows: {
+                    en: [
+                        ['RDY-201', 'Mechanical / Piping', 'Crew A (18 Techs)', '07:00 - 17:00', 'READY TO START'],
+                        ['RDY-202', 'Civil & Structural', 'Crew C (24 Workers)', '06:30 - 16:30', 'IN PROGRESS'],
+                        ['RDY-203', 'Electrical & Inst.', 'E&I Team 2 (12 Techs)', '07:30 - 17:30', 'READY TO START'],
+                        ['RDY-204', 'Coating & Insulation', 'Paint Squad 1 (10 Techs)', '07:00 - 16:00', 'VERIFIED']
+                    ],
+                    ar: [
+                        ['RDY-201', 'الميكانيك والأنابيب', 'فرقة A (18 فنياً)', '07:00 - 17:00', 'READY TO START'],
+                        ['RDY-202', 'الأعمال المدنية والإنشائية', 'فرقة C (24 عاملاً)', '06:30 - 16:30', 'IN PROGRESS'],
+                        ['RDY-203', 'الكهرباء والآلات الدقيقة', 'فريق E&I 2 (12 فنياً)', '07:30 - 17:30', 'READY TO START'],
+                        ['RDY-204', 'الطلاء والعزل الحراري', 'فرقة الطلاء 1 (10 فنيين)', '07:00 - 16:00', 'VERIFIED']
+                    ]
+                }
+            },
+            {
+                id: 3,
+                title: { en: '3. Work Plan (Daily / Weekly)', ar: '3. خطة العمل اليومية والأسبوعية' },
+                shortDesc: {
+                    en: 'Structured task allocation across 9 engineering disciplines and 122+ standard Oil & Gas activities.',
+                    ar: 'توزيع المهام اليومية والأسبوعية على 9 تخصصات هندسية وأكثر من 122 نشاطاً قياسياً.'
+                },
+                headers: {
+                    en: ['WBS Code', 'Discipline & Activity', 'Planned Qty', 'Unit', 'Schedule Status'],
+                    ar: ['رمز WBS', 'التخصص والنشاط المخطط', 'الكمية المخططة', 'الوحدة', 'حالة الجدول']
+                },
+                rows: {
+                    en: [
+                        ['WBS-104.2', 'Piping: 6" CS Spool Welding & NDT', '145', 'Inch-Dia', 'AHEAD (+4%)'],
+                        ['WBS-201.8', 'Civil: Rebar Fixing & Formwork Slab B', '320', 'm²', 'ON SCHEDULE'],
+                        ['WBS-305.1', 'Electrical: Armored Cable Pulling 4x185', '850', 'Linear m', 'ON SCHEDULE'],
+                        ['WBS-402.4', 'Instrumentation: Pressure Transmitter Loop Check', '28', 'Loops', 'CRITICAL PATH']
+                    ],
+                    ar: [
+                        ['WBS-104.2', 'الأنابيب: لحام وفحص أنابيب 6 إنج', '145', 'Inch-Dia', 'AHEAD (+4%)'],
+                        ['WBS-201.8', 'المدني: تسليح وقوالب السقف الخرساني B', '320', 'متر مربع', 'ON SCHEDULE'],
+                        ['WBS-305.1', 'الكهرباء: سحب كابلات مسلحة 4x185', '850', 'متر طولي', 'ON SCHEDULE'],
+                        ['WBS-402.4', 'الآلات الدقيقة: فحص دوائر مرسلات الضغط', '28', 'Loop', 'CRITICAL PATH']
+                    ]
+                }
+            },
+            {
+                id: 4,
+                title: { en: '4. Daily Progress Update', ar: '4. تحديث الإنجاز اليومي' },
+                shortDesc: {
+                    en: 'Real-time field progress capturing from site engineers directly linked to Cost Control CPI/SPI KPIs.',
+                    ar: 'إدخال وتحديث نسب الإنجاز الميداني مباشرة من مهندسي الموقع وربطها بمؤشرات التكلفة.'
+                },
+                headers: {
+                    en: ['Discipline', 'Weight %', 'Planned %', 'Actual %', 'Status'],
+                    ar: ['التخصص الهندسي', 'الوزن النسبي %', 'المخطط %', 'الفعلي %', 'الحالة']
+                },
+                rows: {
+                    en: [], // dynamically built from disciplineProgress
+                    ar: []
+                }
+            },
+            {
+                id: 5,
+                title: { en: '5. Contractor Daily Log', ar: '5. سجل المقاولين والعمالة' },
+                shortDesc: {
+                    en: 'Accurate verification of subcontractor manpower counts, trades, and daily output vs. cost budget.',
+                    ar: 'توثيق أعداد كوادر المقاولين وتخصصاتهم وإنتاجيتهم اليومية بدقة لمقارنتها بالميزانية.'
+                },
+                headers: {
+                    en: ['Subcontractor', 'Trade Category', 'Planned HC', 'Actual HC', 'Productivity'],
+                    ar: ['المقاول الثانوي', 'التخصص والمهنة', 'المخطط', 'الفعلي', 'الإنتاجية']
+                },
+                rows: {
+                    en: [
+                        ['Al-Basra Industrial Co.', 'Coded Welders & Pipefitters', '420', '418', '99.5%'],
+                        ['Gulf Heavy Works', 'Civil Masons, Carpenters & Steel Fixers', '360', '355', '98.6%'],
+                        ['South Tigris Electro-Mech', 'E&I Technicians & Cable Jointer Crew', '235', '232', '98.7%'],
+                        ['Basra Rigging & Scaffolding', 'Certified Riggers & Scaffolders', '140', '150', '107.1%']
+                    ],
+                    ar: [
+                        ['شركة البصرة الصناعية', 'لحامون معتمدون وفنيو أنابيب', '420', '418', '99.5%'],
+                        ['أعمال الخليج الثقيلة', 'بناؤون ونجارون وحدادون مسلح', '360', '355', '98.6%'],
+                        ['جنوب دجلة الكهروميكانيكية', 'فنيو كهرباء وآلات دقيقة', '235', '232', '98.7%'],
+                        ['البصرة للرفع والسقالات', 'فنيو سقالات ورفع أحمال معتمدون', '140', '150', '107.1%']
+                    ]
+                }
+            },
+            {
+                id: 6,
+                title: { en: '6. Stores Specialist (ROP)', ar: '6. المخازن ونقطة إعادة الطلب (ROP)' },
+                shortDesc: {
+                    en: 'Automated Reorder Point (ROP) alerts and material requisitions tracking to prevent work stoppages.',
+                    ar: 'مراقبة المخازن وتنبيهات نقطة إعادة الطلب (ROP) تلقائياً لمنع توقف الأعمال بسبب نقص المواد.'
+                },
+                headers: {
+                    en: ['ROP Code', 'Material Description', 'In Stock', 'ROP Limit', 'Stock Status'],
+                    ar: ['رمز المادة', 'وصف المادة المخزنية', 'الرصيد الحالي', 'حد إعادة الطلب', 'حالة المخزون']
+                },
+                rows: {
+                    en: [
+                        ['ROP-0023', '6" Carbon Steel Seamless Pipe Sch40', '42 m', '50 m', 'ROP TRIGGERED'],
+                        ['ROP-0184', 'API 6D Gate Valve 8" Class 300', '14 Nos', '8 Nos', 'IN STOCK'],
+                        ['ROP-0269', 'XLPE Armored Power Cable 4x185mm²', '1,250 m', '600 m', 'IN STOCK'],
+                        ['ROP-0348', 'E7018 Welding Electrodes (Vacuum Pack)', '18 Boxes', '25 Boxes', 'ROP TRIGGERED']
+                    ],
+                    ar: [
+                        ['ROP-0023', 'أنابيب فولاذ كربوني 6 إنج Sch40', '42 م', '50 م', 'ROP TRIGGERED'],
+                        ['ROP-0184', 'صمام بوابي API 6D قياس 8 إنج', '14 قطعة', '8 قطع', 'IN STOCK'],
+                        ['ROP-0269', 'كابل طاقة مسلح XLPE 4x185mm²', '1,250 م', '600 م', 'IN STOCK'],
+                        ['ROP-0348', 'أسلاك لحام E7018 (عبوات مفرغة)', '18 علبة', '25 علبة', 'ROP TRIGGERED']
+                    ]
+                }
+            },
+            {
+                id: 7,
+                title: { en: '7. Logistics Fleet', ar: '7. إدارة الآليات والنقل' },
+                shortDesc: {
+                    en: 'Shared heavy equipment allocation, operating hours logging, and fuel/utilization control.',
+                    ar: 'ضبط توزيع المعدات الثقيلة والآليات المشتركة وساعات تشغيلها واستهلاك الوقود في الموقع.'
+                },
+                headers: {
+                    en: ['Fleet ID', 'Equipment Type', 'Assigned Zone', 'Daily Hrs', 'Fleet Status'],
+                    ar: ['رمز الآلية', 'نوع المعدة / الآلية', 'موقع العمل', 'ساعات التشغيل', 'الحالة']
+                },
+                rows: {
+                    en: [
+                        ['FLT-CRN-04', '100-Ton Tadano Mobile Crane', 'Zone 1 Pipe Rack', '9.5 Hrs', 'ACTIVE'],
+                        ['FLT-EXC-11', 'CAT 320 Hydraulic Excavator', 'Zone 2 Trenching', '8.0 Hrs', 'ACTIVE'],
+                        ['FLT-FRK-08', '10-Ton Heavy Duty Forklift', 'Main Laydown Yard', '10.0 Hrs', 'ACTIVE'],
+                        ['FLT-GEN-19', '500kVA Silent Diesel Generator', 'Substation B', '12.0 Hrs', 'STANDBY']
+                    ],
+                    ar: [
+                        ['FLT-CRN-04', 'رافعة متحركة تادانو 100 طن', 'جسر الأنابيب - قطاع 1', '9.5 ساعة', 'ACTIVE'],
+                        ['FLT-EXC-11', 'حفارة هيدروليكية CAT 320', 'حفر الخنادق - قطاع 2', '8.0 ساعات', 'ACTIVE'],
+                        ['FLT-FRK-08', 'رافعة شوكية ثقيلة 10 طن', 'ساحة التشوين الرئيسية', '10.0 ساعات', 'ACTIVE'],
+                        ['FLT-GEN-19', 'مولد ديزل كاتم 500kVA', 'محطة الكهرباء B', '12.0 ساعة', 'STANDBY']
+                    ]
+                }
+            },
+            {
+                id: 8,
+                title: { en: '8. Work & Execution Log', ar: '8. سجل التنفيذ الشامل' },
+                shortDesc: {
+                    en: 'Comprehensive daily, weekly, and monthly execution archive replacing scattered WhatsApp groups.',
+                    ar: 'أرشيف رقمي شامل للتنفيذ اليومي والأسبوعي والشهري بديلاً عن مراسلات WhatsApp المتفرقة.'
+                },
+                headers: {
+                    en: ['Log Ref', 'Shift Summary', 'Activities Done', 'Verified By', 'Archive Status'],
+                    ar: ['مرجع السجل', 'ملخص الوجبة / الفترة', 'الأنشطة المنجزة', 'الاعتماد', 'حالة الأرشفة']
+                },
+                rows: {
+                    en: [
+                        ['LOG-D-884', 'Day Shift: Hydrotest Pack #04 Completed', '18 Activities', 'Eng. Abbas Hadi', 'VERIFIED'],
+                        ['LOG-D-883', 'Night Shift: Radiography NDT 42 Joints', '11 Activities', 'QA/QC Lead', 'VERIFIED'],
+                        ['LOG-W-112', 'Weekly Milestone: Substation energization prep', '64 Activities', 'Project Controls', 'APPROVED'],
+                        ['LOG-M-029', 'Monthly Progress Cut-off & Earned Value', '122+ Activities', 'Project Manager', 'LOCKED']
+                    ],
+                    ar: [
+                        ['LOG-D-884', 'الوجبة النهارية: إكمال الفحص الهيدروستاتيكي #04', '18 نشاطاً', 'م. عباس هادي', 'VERIFIED'],
+                        ['LOG-D-883', 'الوجبة الليلية: تصوير إشعاعي NDT لـ 42 وصلة', '11 نشاطاً', 'مسؤول الجودة QA/QC', 'VERIFIED'],
+                        ['LOG-W-112', 'الإنجاز الأسبوعي: تجهيز تشغيل المحطة الثانوية', '64 نشاطاً', 'قسم ضبط المشاريع', 'APPROVED'],
+                        ['LOG-M-029', 'الإغلاق الشهري والقيمة المكتسبة Earned Value', '122+ نشاطاً', 'مدير المشروع', 'LOCKED']
+                    ]
+                }
+            },
+            {
+                id: 9,
+                title: { en: '9. CTRs & SIs Status', ar: '9. متابعة التغييرات وتعليمات الموقع' },
+                shortDesc: {
+                    en: 'Live tracking of Change Requests (CTRs) and Site Instructions (SIs) for commercial protection.',
+                    ar: 'تتبع ومطابقة أوامر التغيير (CTRs) وتعليمات الموقع (SIs) لحماية الحقوق التجارية والمالية.'
+                },
+                headers: {
+                    en: ['Ref No.', 'Scope Change / Instruction Description', 'Est. Value', 'Discipline', 'Approval Status'],
+                    ar: ['الرقم المرجعي', 'وصف أمر التغيير أو التعليمات', 'القيمة التقديرية', 'التخصص', 'حالة الاعتماد']
+                },
+                rows: {
+                    en: [
+                        ['CTR-014', 'Additional Underground Firewater Line Rerouting', '$48,500', 'Piping / Civil', 'APPROVED'],
+                        ['SI-089', 'Upgrading Transformer Pad Concrete Grade C40', '$12,200', 'Civil', 'EXECUTED'],
+                        ['CTR-019', 'Extra Instrumentation Junction Boxes - Manifold B', '$29,800', 'E&I', 'UNDER REVIEW'],
+                        ['SI-094', 'Extended Night Shift Lighting Tower Deployment', '$6,400', 'Logistics', 'APPROVED']
+                    ],
+                    ar: [
+                        ['CTR-014', 'تعديل مسار خط إطفاء الحريق تحت الأرض', '$48,500', 'الأنابيب / المدني', 'APPROVED'],
+                        ['SI-089', 'رفع مقاومة خرسانة قاعدة المحولة إلى C40', '$12,200', 'المدني', 'EXECUTED'],
+                        ['CTR-019', 'إضافة صناديق ربط آلات دقيقة - مجمع B', '$29,800', 'الكهرباء والآلات', 'UNDER REVIEW'],
+                        ['SI-094', 'تمديد تشغيل أبراج الإنارة للوجبة الليلية', '$6,400', 'اللوجستيات', 'APPROVED']
+                    ]
+                }
+            },
+            {
+                id: 10,
+                title: { en: '10. Engineer Evaluation (KPIs)', ar: '10. تقييم أداء المهندسين (KPIs)' },
+                shortDesc: {
+                    en: 'Data-driven productivity scoring and KPI evaluation for field execution engineers.',
+                    ar: 'تقييم كفاءة وإنتاجية مهندسي التنفيذ الميداني باستخدام مؤشرات الأداء الرقمية.'
+                },
+                headers: {
+                    en: ['Site Engineer', 'Discipline', 'Tasks Assigned', 'Completed', 'KPI Score'],
+                    ar: ['مهندس الموقع', 'التخصص', 'المهام المسندة', 'المنجزة', 'تقييم الأداء']
+                },
+                rows: {
+                    en: [
+                        ['Eng. Ali Al-Mansoor', 'Senior Piping Lead', '45', '44', '97.8%'],
+                        ['Eng. Sarah Al-Rubaye', 'Civil Site Engineer', '38', '36', '94.7%'],
+                        ['Eng. Omar Al-Kaabi', 'Electrical Engineer', '32', '30', '93.8%'],
+                        ['Eng. Tariq Mahmood', 'Mechanical & Rigging', '29', '27', '93.1%']
+                    ],
+                    ar: [
+                        ['م. علي المنصور', 'مهندس أنابيب أول', '45', '44', '97.8%'],
+                        ['م. سارة الربيعي', 'مهندسة مدني موقع', '38', '36', '94.7%'],
+                        ['م. عمر الكعبي', 'مهندس كهرباء', '32', '30', '93.8%'],
+                        ['م. طارق محمود', 'مهندس ميكانيك ورفع', '29', '27', '93.1%']
+                    ]
+                }
+            },
+            {
+                id: 11,
+                title: { en: '11. Management Reports', ar: '11. التقارير الإدارية التنفيذية' },
+                shortDesc: {
+                    en: 'Automated executive dashboards and instant one-click CSV/Excel & PDF report generation.',
+                    ar: 'لوحات بيانات تنفيذية وتصدير فوري لتقارير Excel و CSV بضغطة زر واحدة للإدارة العليا.'
+                },
+                headers: {
+                    en: ['Report Package', 'Frequency', 'Included Metrics', 'Format', 'Readiness'],
+                    ar: ['حزمة التقرير', 'الدورية', 'المؤشرات المشمولة', 'الصيغة', 'الجاهزية']
+                },
+                rows: {
+                    en: [
+                        ['Daily Site & Cost Control Summary', 'Daily (17:00)', 'PTW (13), Manpower (1,155), Progress (84.2%)', 'CSV / Excel', 'READY'],
+                        ['Weekly Earned Value & CPI/SPI Sheet', 'Weekly (Thu)', 'Planned vs Actual Hours, CTRs, Fleet (12 Types)', 'Excel + PDF', 'READY'],
+                        ['Stores ROP & Material Forecast', 'Real-Time', '331 Requisitions, Critical Stock Alerts', 'CSV / Excel', 'READY'],
+                        ['Executive Management Board Deck', 'Monthly', '11-Module Consolidated KPI Scorecard', 'PDF Executive', 'READY']
+                    ],
+                    ar: [
+                        ['ملخص الموقع والتحكم بالتكاليف اليومي', 'يومي (17:00)', 'التصاريح، الكوادر (1,155)، نسبة الإنجاز', 'CSV / Excel', 'READY'],
+                        ['تقرير القيمة المكتسبة الأسبوعي CPI/SPI', 'أسبوعي (الخميس)', 'الساعات المخططة والفعلية، التغييرات، الآليات', 'Excel + PDF', 'READY'],
+                        ['تقرير المخازن وتوقعات نقطة إعادة الطلب ROP', 'لحظي', '331 طلب مواد، تنبيهات الحد الأدنى', 'CSV / Excel', 'READY'],
+                        ['التقرير التنفيذي الشامل للإدارة العليا', 'شهري', 'ملخص مؤشرات الأداء للوحدات الـ 11', 'PDF Executive', 'READY']
+                    ]
+                }
+            }
+        ];
+
+        function getBadgeStyle(status) {
+            const s = status.toUpperCase();
+            if (s.includes('VERIFIED') || s.includes('APPROVED') || s.includes('READY') || s.includes('AHEAD') || s.includes('EXECUTED') || s.includes('IN STOCK') || s.includes('97') || s.includes('94') || s.includes('93') || s.includes('107') || s.includes('99') || s.includes('98')) {
+                return 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30';
+            }
+            if (s.includes('ACTIVE') || s.includes('PROGRESS') || s.includes('SCHEDULE') || s.includes('LOCKED')) {
+                return 'bg-sky-500/15 text-sky-400 border border-sky-500/30';
+            }
+            if (s.includes('TRIGGERED') || s.includes('CRITICAL') || s.includes('PENDING') || s.includes('REVIEW') || s.includes('STANDBY')) {
+                return 'bg-amber-500/15 text-amber-400 border border-amber-500/30';
+            }
+            return 'bg-gold-500/15 text-gold-400 border border-gold-500/30';
+        }
+
+        function renderOpsTabs() {
+            const grid = document.getElementById('ops-tabs-grid');
+            grid.innerHTML = modulesData.map(mod => {
+                const isActive = mod.id === activeTabId;
+                return `
+                    <button onclick="selectTab(${mod.id})" class="px-3 py-2.5 rounded-xl text-xs font-bold ${currentLang === 'ar' ? 'text-right' : 'text-left'} flex items-center gap-2 transition-all cursor-pointer ${
+                        isActive
+                            ? 'gold-btn shadow-md scale-[1.01]'
+                            : 'bg-navy-950 hover:bg-navy-800 text-slate-300 border border-slate-800'
+                    }">
+                        <span class="w-2 h-2 rounded-full flex-shrink-0 ${isActive ? 'bg-navy-950' : 'bg-gold-400'}"></span>
+                        <span class="truncate">${mod.title[currentLang]}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function buildTab4Rows() {
+            if (currentLang === 'ar') {
+                return [
+                    ['الأنابيب والميكانيك', '40.0%', '82.0%', disciplineProgress.piping.toFixed(1) + '%', disciplineProgress.piping >= 82 ? 'AHEAD' : 'ON SCHEDULE'],
+                    ['الأعمال المدنية والإنشائية', '25.0%', '88.0%', disciplineProgress.civil.toFixed(1) + '%', disciplineProgress.civil >= 88 ? 'AHEAD' : 'ON SCHEDULE'],
+                    ['الكهرباء والآلات الدقيقة', '20.0%', '79.0%', disciplineProgress.ei.toFixed(1) + '%', disciplineProgress.ei >= 79 ? 'AHEAD' : 'ON SCHEDULE'],
+                    ['الفحوصات والتشغيل الأولي', '15.0%', '75.0%', disciplineProgress.precomm.toFixed(1) + '%', 'ACTIVE']
+                ];
+            }
+            return [
+                ['Piping & Mechanical', '40.0%', '82.0%', disciplineProgress.piping.toFixed(1) + '%', disciplineProgress.piping >= 82 ? 'AHEAD' : 'ON SCHEDULE'],
+                ['Civil & Structural', '25.0%', '88.0%', disciplineProgress.civil.toFixed(1) + '%', disciplineProgress.civil >= 88 ? 'AHEAD' : 'ON SCHEDULE'],
+                ['Electrical & Instrumentation', '20.0%', '79.0%', disciplineProgress.ei.toFixed(1) + '%', disciplineProgress.ei >= 79 ? 'AHEAD' : 'ON SCHEDULE'],
+                ['Pre-Commissioning & Hydrotest', '15.0%', '75.0%', disciplineProgress.precomm.toFixed(1) + '%', 'ACTIVE']
+            ];
+        }
+
+        function renderWorkspace() {
+            const mod = modulesData.find(m => m.id === activeTabId);
+            const container = document.getElementById('module-workspace');
+            const t = uiTranslations[currentLang];
+            const alignClass = currentLang === 'ar' ? 'text-right' : 'text-left';
+
+            let extraControls = '';
+
+            if (mod.id === 1) {
+                const btnLabel = currentLang === 'ar' ? '+ إصدار تصريح عمل تجريبي (PTW)' : '+ Issue Test PTW Permit';
+                extraControls = `
+                    <button onclick="issueTestPermit()" class="px-4 py-2 rounded-xl gold-btn font-extrabold text-xs flex items-center gap-1.5 shadow cursor-pointer">
+                        <span>${btnLabel}</span>
+                    </button>
+                `;
+            } else if (mod.id === 4) {
+                const overall = computeOverallProgress();
+                const simTitle = currentLang === 'ar'
+                    ? 'محاكاة حية: حرّك المؤشرات لتحديث نسب إنجاز التخصصات ومراقبة نسبة الإنجاز الكلية أعلاه فوراً'
+                    : 'Live Interactive Control: Adjust discipline progress sliders to recalculate Overall Execution Progress in real time';
+                const lblPiping = currentLang === 'ar' ? 'الأنابيب والميكانيك (40%)' : 'Piping & Mechanical (40%)';
+                const lblCivil = currentLang === 'ar' ? 'الأعمال المدنية (25%)' : 'Civil & Structural (25%)';
+                const lblEI = currentLang === 'ar' ? 'الكهرباء والآلات الدقيقة (20%)' : 'Electrical & Inst. (20%)';
+
+                extraControls = `
+                    <div class="w-full mt-4 p-4 rounded-2xl bg-navy-950 border border-gold-500/40 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
+                            <span class="text-gold-400">${simTitle}</span>
+                            <span id="slider-overall-badge" class="px-3 py-1 rounded-lg bg-gold-500/20 text-gold-300 font-black">${overall.toFixed(1)}%</span>
+                        </div>
+                        <div class="grid sm:grid-cols-3 gap-4 pt-1">
+                            <div>
+                                <div class="flex justify-between text-xs text-slate-300 font-semibold mb-1">
+                                    <span>${lblPiping}</span>
+                                    <span id="val-piping" class="text-gold-400 font-bold">${disciplineProgress.piping.toFixed(1)}%</span>
+                                </div>
+                                <input type="range" min="50" max="100" step="0.2" value="${disciplineProgress.piping}" oninput="updateDiscipline('piping', this.value)" class="w-full">
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs text-slate-300 font-semibold mb-1">
+                                    <span>${lblCivil}</span>
+                                    <span id="val-civil" class="text-gold-400 font-bold">${disciplineProgress.civil.toFixed(1)}%</span>
+                                </div>
+                                <input type="range" min="50" max="100" step="0.2" value="${disciplineProgress.civil}" oninput="updateDiscipline('civil', this.value)" class="w-full">
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs text-slate-300 font-semibold mb-1">
+                                    <span>${lblEI}</span>
+                                    <span id="val-ei" class="text-gold-400 font-bold">${disciplineProgress.ei.toFixed(1)}%</span>
+                                </div>
+                                <input type="range" min="50" max="100" step="0.2" value="${disciplineProgress.ei}" oninput="updateDiscipline('ei', this.value)" class="w-full">
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else if (mod.id === 6) {
+                const btnLabel = currentLang === 'ar' ? '+ إنشاء طلب مواد تلقائي (ROP)' : '+ Auto-Generate ROP Requisition';
+                extraControls = `
+                    <button onclick="triggerAutoRop()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-navy-950 font-extrabold text-xs flex items-center gap-1.5 shadow cursor-pointer">
+                        <span>${btnLabel}</span>
+                    </button>
+                `;
+            } else if (mod.id === 11) {
+                const btnLabel = currentLang === 'ar' ? 'تصدير التقرير التنفيذي (.CSV / Excel)' : 'Export Executive Report (.CSV / Excel)';
+                extraControls = `
+                    <button onclick="exportDemoExcel()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs flex items-center gap-1.5 shadow cursor-pointer">
+                        <span>${btnLabel}</span>
+                    </button>
+                `;
+            }
+
+            const rowsSource = mod.id === 4 ? buildTab4Rows() : mod.rows[currentLang];
+            const headersSource = mod.headers[currentLang];
+
+            const tableHeadersHtml = headersSource.map(h => `<th class="py-3 px-4 ${alignClass} font-bold">${h}</th>`).join('');
+            const tableRowsHtml = rowsSource.map(row => {
+                const cells = row.map((cell, idx) => {
+                    if (idx === 0) {
+                        return `<td class="py-3 px-4 font-bold text-gold-300 whitespace-nowrap">${cell}</td>`;
+                    }
+                    if (idx === row.length - 1) {
+                        return `<td class="py-3 px-4 whitespace-nowrap"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${getBadgeStyle(cell)}">${cell}</span></td>`;
+                    }
+                    return `<td class="py-3 px-4 text-slate-300">${cell}</td>`;
+                }).join('');
+                return `<tr class="hover:bg-navy-800/40 transition-colors">${cells}</tr>`;
+            }).join('');
+
+            container.innerHTML = `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
+                    <div>
+                        <div class="flex items-center gap-2.5">
+                            <span class="px-2.5 py-0.5 rounded-md bg-gold-500/15 border border-gold-500/30 text-gold-400 font-bold text-xs">${t.moduleTag} ${mod.id} / 11</span>
+                            <h3 class="text-lg sm:text-xl font-black text-white">${mod.title[currentLang]}</h3>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-400 mt-1">${mod.shortDesc[currentLang]}</p>
+                    </div>
+                    ${mod.id !== 4 ? extraControls : ''}
+                </div>
+                ${mod.id === 4 ? extraControls : ''}
+                <div class="mt-5 overflow-x-auto rounded-2xl border border-slate-800">
+                    <table class="w-full text-xs sm:text-sm ${alignClass}" id="workspace-table">
+                        <thead class="bg-navy-950 text-gold-400 border-b border-slate-800 uppercase text-[11px] tracking-wider">
+                            <tr>${tableHeadersHtml}</tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-800/70 bg-navy-950/40" id="workspace-tbody">
+                            ${tableRowsHtml}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+        }
+
+        function selectTab(id) {
+            activeTabId = id;
+            renderOpsTabs();
+            renderWorkspace();
+        }
+
+        function issueTestPermit() {
+            activePermitsCount++;
+            document.getElementById('kpi-permits-count').innerText = activePermitsCount;
+            const newId = `OPS-${100 + activePermitsCount}`;
+            modulesData[0].rows.en.unshift([
+                newId,
+                'Valve Skid Pressure Test - Zone 3',
+                'Basra South Manifold B',
+                'Eng. Abbas Hadi',
+                'VERIFIED'
+            ]);
+            modulesData[0].rows.ar.unshift([
+                newId,
+                'فحص ضغط مجمع الصمامات - قطاع 3',
+                'مجمع جنوب البصرة B',
+                'م. عباس هادي',
+                'VERIFIED'
+            ]);
+            renderWorkspace();
+            showToast(currentLang === 'ar'
+                ? `تم إصدار واعتماد تصريح العمل التجريبي ${newId} بنجاح!`
+                : `New test permit ${newId} issued & verified!`);
+        }
+
+        function updateDiscipline(key, val) {
+            disciplineProgress[key] = parseFloat(val);
+            const overall = computeOverallProgress();
+            document.getElementById('kpi-progress-val').innerText = overall.toFixed(1) + '%';
+            document.getElementById('kpi-progress-bar').style.width = overall + '%';
+
+            const badge = document.getElementById('slider-overall-badge');
+            if (badge) badge.innerText = overall.toFixed(1) + '%';
+
+            const lbl = document.getElementById('val-' + key);
+            if (lbl) lbl.innerText = disciplineProgress[key].toFixed(1) + '%';
+
+            // Update table rows without destroying range slider drag state
+            const tbody = document.getElementById('workspace-tbody');
+            if (tbody) {
+                const alignClass = currentLang === 'ar' ? 'text-right' : 'text-left';
+                const rowsSource = buildTab4Rows();
+                tbody.innerHTML = rowsSource.map(row => {
+                    const cells = row.map((cell, idx) => {
+                        if (idx === 0) return `<td class="py-3 px-4 font-bold text-gold-300 whitespace-nowrap">${cell}</td>`;
+                        if (idx === row.length - 1) return `<td class="py-3 px-4 whitespace-nowrap"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${getBadgeStyle(cell)}">${cell}</span></td>`;
+                        return `<td class="py-3 px-4 text-slate-300">${cell}</td>`;
+                    }).join('');
+                    return `<tr class="hover:bg-navy-800/40 transition-colors">${cells}</tr>`;
+                }).join('');
+            }
+        }
+
+        function triggerAutoRop() {
+            storesReqCount++;
+            document.getElementById('kpi-stores-count').innerText = storesReqCount;
+            const newCode = `ROP-0${storesReqCount}`;
+            modulesData[5].rows.en.unshift([
+                newCode,
+                '4" SS316L Seamless Instrument Tubing',
+                '18 m',
+                '30 m',
+                'ROP TRIGGERED'
+            ]);
+            modulesData[5].rows.ar.unshift([
+                newCode,
+                'أنابيب آلات دقيقة SS316L قياس 4 إنج',
+                '18 م',
+                '30 م',
+                'ROP TRIGGERED'
+            ]);
+            renderWorkspace();
+            showToast(currentLang === 'ar'
+                ? `تم توليد طلب مواد تلقائي ${newCode} لتعويض النقص!`
+                : `Auto-Requisition ${newCode} generated for low stock item!`);
+        }
+
+        function exportDemoExcel() {
+            const overall = computeOverallProgress();
+            const csvRows = [
+                ['OPS Integrated Field Operations & Project Controls Report'],
+                ['Generated By', 'Abbas Hadi - Cost Control Engineer', 'Location', 'Basra, Iraq'],
+                [],
+                ['Metric', 'Value', 'Status'],
+                ['Active Permits (PTW)', activePermitsCount, '100% Safety Cleared'],
+                ['Current Manpower', '1155', '9 Engineering Disciplines'],
+                ['Store Requisitions', storesReqCount, 'ROP Auto-Tracking'],
+                ['Logistics Fleet', '12 Types (48 Units)', 'Active'],
+                ['Overall Execution Progress', overall.toFixed(1) + '%', 'Live Sync']
+            ];
+            const csvContent = 'data:text/csv;charset=utf-8,\uFEFF' + csvRows.map(e => e.join(',')).join('\n');
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement('a');
+            link.setAttribute('href', encodedUri);
+            link.setAttribute('download', 'OPS_Executive_Cost_Control_Report.csv');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast(currentLang === 'ar'
+                ? 'تم تحميل ملف التقرير التنفيذي OPS_Executive_Cost_Control_Report.csv بنجاح!'
+                : 'OPS_Executive_Cost_Control_Report.csv downloaded!');
+        }
+
+        function renderArchitectureCards() {
+            const grid = document.getElementById('architecture-cards-grid');
+            const t = uiTranslations[currentLang];
+            grid.innerHTML = modulesData.map(mod => `
+                <div onclick="selectTab(${mod.id}); document.getElementById('live-demo').scrollIntoView({behavior:'smooth'});" class="glass-panel p-5 rounded-2xl border border-slate-800 hover:border-gold-500/40 transition-all cursor-pointer group">
+                    <div class="flex items-center justify-between mb-2.5">
+                        <span class="px-2.5 py-0.5 rounded bg-gold-500/10 text-gold-400 font-bold text-xs">${t.moduleTag} ${mod.id}</span>
+                        <span class="text-xs text-slate-500 group-hover:text-gold-400 transition-colors font-semibold">${t.clickToTest}</span>
+                    </div>
+                    <h3 class="font-extrabold text-base text-white group-hover:text-gold-400 transition-colors mb-1.5">${mod.title[currentLang]}</h3>
+                    <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">${mod.shortDesc[currentLang]}</p>
+                </div>
+            `).join('');
+        }
+
+        // ==========================================
+        // 4. FULL PAGE LANGUAGE SWITCHER (EN <-> AR)
+        // ==========================================
+        function toggleAppLang() {
+            currentLang = currentLang === 'en' ? 'ar' : 'en';
+            const htmlEl = document.documentElement;
+            htmlEl.setAttribute('lang', currentLang);
+            htmlEl.setAttribute('dir', currentLang === 'ar' ? 'rtl' : 'ltr');
+
+            const t = uiTranslations[currentLang];
+
+            document.getElementById('lang-btn-text').innerText = t.langBtn;
+            document.getElementById('nav-owner-name').innerText = t.ownerName;
+            document.getElementById('nav-owner-role').innerText = t.ownerRole;
+            document.getElementById('nav-link-story').innerText = t.navStory;
+            document.getElementById('nav-link-demo').innerText = t.navDemo;
+            document.getElementById('nav-link-arch').innerText = t.navArch;
+            document.getElementById('nav-link-contact').innerText = t.navContact;
+            document.getElementById('nav-live-btn').innerText = t.navLiveBtn;
+
+            document.getElementById('hero-badge').innerText = t.heroBadge;
+            document.getElementById('hero-title-main').innerText = t.heroTitleMain;
+            document.getElementById('hero-title-sub').innerText = t.heroTitleSub;
+            document.getElementById('hero-story-p').innerHTML = t.heroStory;
+            document.getElementById('stat-1').innerText = t.stat1;
+            document.getElementById('stat-2').innerText = t.stat2;
+            document.getElementById('stat-3').innerText = t.stat3;
+            document.getElementById('cta-demo').innerText = t.ctaDemo;
+            document.getElementById('cta-contact').innerText = t.ctaContact;
+
+            document.getElementById('dev-badge').innerText = t.devBadge;
+            document.getElementById('dev-name').innerText = t.devName;
+            document.getElementById('dev-role').innerText = t.devRole;
+            document.getElementById('dev-point-1').innerText = t.devPoint1;
+            document.getElementById('dev-point-2').innerText = t.devPoint2;
+            document.getElementById('dev-point-3').innerText = t.devPoint3;
+            document.getElementById('dev-point-4').innerText = t.devPoint4;
+            document.getElementById('dev-wa-btn').innerText = t.devWaBtn;
+            document.getElementById('dev-msg-btn').innerText = t.devMsgBtn;
+
+            document.getElementById('sandbox-badge').innerText = t.sandboxBadge;
+            document.getElementById('sandbox-title').innerText = t.sandboxTitle;
+            document.getElementById('sandbox-subtitle').innerText = t.sandboxSubtitle;
+            document.getElementById('app-bar-tag').innerText = t.appBarTag;
+            document.getElementById('app-bar-title').innerText = t.appBarTitle;
+            document.getElementById('app-bar-sync').innerText = t.appBarSync;
+            document.getElementById('app-bar-eng').innerText = t.appBarEng;
+
+            document.getElementById('kpi-1-label').innerText = t.kpi1Label;
+            document.getElementById('kpi-1-sub').innerText = t.kpi1Sub;
+            document.getElementById('kpi-2-label').innerText = t.kpi2Label;
+            document.getElementById('kpi-2-sub').innerText = t.kpi2Sub;
+            document.getElementById('kpi-3-label').innerText = t.kpi3Label;
+            document.getElementById('kpi-3-sub').innerText = t.kpi3Sub;
+            document.getElementById('kpi-4-label').innerText = t.kpi4Label;
+            document.getElementById('kpi-4-val').innerText = t.kpi4Val;
+            document.getElementById('kpi-4-sub').innerText = t.kpi4Sub;
+            document.getElementById('kpi-5-label').innerText = t.kpi5Label;
+            document.getElementById('kpi-5-sub').innerText = t.kpi5Sub;
+
+            document.getElementById('arch-badge').innerText = t.archBadge;
+            document.getElementById('arch-title').innerText = t.archTitle;
+            document.getElementById('arch-subtitle').innerText = t.archSubtitle;
+
+            document.getElementById('contact-badge').innerText = t.contactBadge;
+            document.getElementById('contact-title').innerText = t.contactTitle;
+            document.getElementById('contact-subtitle').innerText = t.contactSubtitle;
+            document.getElementById('contact-channels-title').innerText = t.contactChannelsTitle;
+            document.getElementById('ch-wa-title').innerText = t.chWaTitle;
+            document.getElementById('ch-em-title').innerText = t.chEmTitle;
+            document.getElementById('ch-loc-title').innerText = t.chLocTitle;
+            document.getElementById('ch-loc-val').innerText = t.chLocVal;
+            document.getElementById('log-title').innerText = t.logTitle;
+
+            document.getElementById('lbl-name').innerText = t.lblName;
+            document.getElementById('inp-name').placeholder = t.phName;
+            document.getElementById('lbl-company').innerText = t.lblCompany;
+            document.getElementById('inp-company').placeholder = t.phCompany;
+            document.getElementById('lbl-contact').innerText = t.lblContact;
+            document.getElementById('inp-contact').placeholder = t.phContact;
+            document.getElementById('lbl-subject').innerText = t.lblSubject;
+            document.getElementById('opt-1').innerText = t.opt1;
+            document.getElementById('opt-2').innerText = t.opt2;
+            document.getElementById('opt-3').innerText = t.opt3;
+            document.getElementById('opt-4').innerText = t.opt4;
+            document.getElementById('lbl-message').innerText = t.lblMessage;
+            document.getElementById('inp-message').placeholder = t.phMessage;
+            document.getElementById('btn-email-text').innerText = t.btnEmailText;
+            document.getElementById('btn-wa-text').innerText = t.btnWaText;
+
+            document.getElementById('footer-dev').innerText = t.footerDev;
+            document.getElementById('footer-copy').innerText = t.footerCopy;
+
+            renderOpsTabs();
+            renderWorkspace();
+            renderArchitectureCards();
+            renderSentLogs();
+        }
+
+        // ==========================================
+        // 5. WEB3FORMS & WHATSAPP CONTACT HANDLERS
+        // ==========================================
+        let sentLogs = [];
+
+        function renderSentLogs() {
+            const box = document.getElementById('sent-history-box');
+            const badge = document.getElementById('sent-badge');
+            const t = uiTranslations[currentLang];
+            badge.innerText = sentLogs.length;
+
+            if (sentLogs.length === 0) {
+                box.innerHTML = `<p class="text-slate-500 italic text-center py-4">${t.logEmpty}</p>`;
+                return;
+            }
+
+            box.innerHTML = sentLogs.map(item => `
+                <div class="p-3 rounded-xl bg-navy-950 border border-slate-800 space-y-1">
+                    <div class="flex items-center justify-between">
+                        <span class="font-bold text-white">${escapeHtml(item.name)}</span>
+                        <span class="text-[10px] text-emerald-400 font-semibold">${item.channel} • ${item.time}</span>
+                    </div>
+                    <div class="text-[11px] text-gold-400 font-semibold">${escapeHtml(item.subject)}</div>
+                    <p class="text-slate-400 truncate">${escapeHtml(item.message)}</p>
+                </div>
+            `).join('');
+        }
+
+        function escapeHtml(text) {
+            return String(text)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function showStatusBanner(type, text) {
+            const banner = document.getElementById('status-banner');
+            const msgEl = document.getElementById('status-banner-msg');
+            banner.classList.remove('hidden', 'bg-emerald-500/15', 'border-emerald-500/40', 'text-emerald-300', 'bg-rose-500/15', 'border-rose-500/40', 'text-rose-300');
+            if (type === 'success') {
+                banner.classList.add('bg-emerald-500/15', 'border-emerald-500/40', 'text-emerald-300');
+            } else {
+                banner.classList.add('bg-rose-500/15', 'border-rose-500/40', 'text-rose-300');
+            }
+            msgEl.innerText = text;
+        }
+
+        async function submitWeb3Form(e) {
+            e.preventDefault();
+            const name = document.getElementById('inp-name').value.trim();
+            const company = document.getElementById('inp-company').value.trim() || 'Not specified';
+            const contact = document.getElementById('inp-contact').value.trim();
+            const subject = document.getElementById('inp-subject').value;
+            const message = document.getElementById('inp-message').value.trim();
+
+            const btn = document.getElementById('btn-submit-email');
+            const originalHtml = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = `<span>${currentLang === 'ar' ? 'جاري الإرسال...' : 'Sending Message...'}</span>`;
+
+            try {
+                const res = await fetch('https://api.web3forms.com/submit', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        access_key: WEB3FORMS_KEY,
+                        subject: `[OPS Platform] ${subject} — ${name}`,
+                        from_name: 'OPS Platform Portfolio',
+                        name: name,
+                        company: company,
+                        contact_info: contact,
+                        inquiry_type: subject,
+                        message: message
+                    })
+                });
+
+                const data = await res.json();
+                if (data.success) {
+                    const successMsg = currentLang === 'ar'
+                        ? `شكراً لك يا ${name}! تم إرسال رسالتك بنجاح إلى البريد الإلكتروني للمهندس عباس هادي (${OWNER_EMAIL}).`
+                        : `Thank you, ${name}! Your message has been delivered directly to Abbas Hadi (${OWNER_EMAIL}).`;
+                    showStatusBanner('success', successMsg);
+                    showToast(currentLang === 'ar' ? 'تم استلام رسالتك بنجاح!' : 'Message delivered to inbox!');
+                    const now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                    sentLogs.unshift({ name, subject, message, channel: 'Email', time: now });
+                    renderSentLogs();
+                    document.getElementById('contact-form').reset();
+                } else {
+                    throw new Error('Submission error');
+                }
+            } catch (err) {
+                const errMsg = currentLang === 'ar'
+                    ? 'تعذر الإرسال عبر خادم البريد حالياً. يرجى الضغط على زر "إرسال عبر WhatsApp" للإرسال الفوري.'
+                    : 'Could not send via email server right now. Please click "Send via WhatsApp" for instant delivery.';
+                showStatusBanner('error', errMsg);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = originalHtml;
+            }
+        }
+
+        function sendWhatsAppForm() {
+            const name = document.getElementById('inp-name').value.trim();
+            const company = document.getElementById('inp-company').value.trim();
+            const contact = document.getElementById('inp-contact').value.trim();
+            const subject = document.getElementById('inp-subject').value;
+            const message = document.getElementById('inp-message').value.trim();
+
+            if (!name || !message) {
+                const warnMsg = currentLang === 'ar'
+                    ? 'يرجى كتابة الاسم الكامل وتفاصيل الرسالة قبل الإرسال عبر واتساب.'
+                    : 'Please enter your Full Name and Message Details before sending via WhatsApp.';
+                showStatusBanner('error', warnMsg);
+                return;
+            }
+
+            const waMsg =
+                `*New Inquiry — OPS Field Platform*\n` +
+                `• *Name:* ${name}\n` +
+                (company ? `• *Company/Project:* ${company}\n` : '') +
+                (contact ? `• *Contact:* ${contact}\n` : '') +
+                `• *Subject:* ${subject}\n` +
+                `• *Message:* ${message}`;
+
+            window.open(`https://wa.me/${OWNER_WHATSAPP}?text=${encodeURIComponent(waMsg)}`, '_blank');
+
+            const now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            sentLogs.unshift({ name, subject, message, channel: 'WhatsApp', time: now });
+            renderSentLogs();
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-text').innerText = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 4000);
+        }
+
+        // Initialize on load
+        window.addEventListener('DOMContentLoaded', () => {
+            renderOpsTabs();
+            renderWorkspace();
+            renderArchitectureCards();
+            renderSentLogs();
+        });
+    </script>
+</body>
+</html>
